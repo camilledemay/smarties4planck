@@ -6,7 +6,6 @@ import healpy as hp
 import numpy as np
 from smarties.hn import Spin_maps
 from smarties.mapmaking import FrameworkSystematics
-from smarties.utils.harmonics import convert_alm_spin_to_plusminus
 
 from smarties4planck.external_qp_planck import (
     get_angles,
@@ -15,6 +14,31 @@ from smarties4planck.external_qp_planck import (
 
 logger = logging.getLogger(__name__)
 
+
+def convert_alm_spin_to_plusminus(
+    alm_pos_spin: np.ndarray, alm_neg_spin: np.ndarray, spin: int = 2
+) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Convert spin-weighted alms coefficients to the +/- basis.
+
+    Parameters
+    ----------
+    alm_pos_spin: np.ndarray
+        +spin coefficients.
+    alm_neg_spin: np.ndarray
+        -spin coefficients (same shape as ``alm_pos_spin``).
+    spin: int (optional)
+        Spin of the input coefficients (default 2).
+
+    Returns
+    -------
+    tuple[np.ndarray, np.ndarray]
+        ``(alm_plus, alm_minus)`` following Healpix convention
+    """
+
+    alm_plus = -1 * (alm_pos_spin + (-1) ** (spin) * alm_neg_spin) / (2)
+    alm_minus = -1 * (alm_pos_spin - (-1) ** (spin) * alm_neg_spin) / (2j)
+    return alm_plus, alm_minus
 
 def rotate_alms(alms, rot_angle_rad, lmax, mmax):
     """Apply rotation to alm arrays."""
@@ -241,11 +265,9 @@ def run_smarties_mapmaking(
         inverse_mapmaking_matrix=inverse_mapmaking_matrix,
         return_inverse_mapmaking_matrix=return_inverse_mapmaking_matrix
         or condition_number_mask,
-        mask_input=False,
         polar_angle=pol_ang_rad,
         polar_efficiency_coeff=pol_efficiency,
         single_precision=single_precision,
-        optimize_computations=True
     )
     if return_inverse_mapmaking_matrix or condition_number_mask:
         final_spin_maps, inverse_mapmaking_matrix = out

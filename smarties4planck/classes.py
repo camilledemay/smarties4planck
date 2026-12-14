@@ -154,7 +154,7 @@ class PlanckDetectorsData:
             pol_ang_rad=self.pol_angles_rad,
             blms_ref=self.ref_frame_beams,
             polarisation_efficiencies=self.rho_blm,
-            single_precision=self.single_precision
+            single_precision=self.single_precision,
         )
         self.blms_dict = blms_dict
 
@@ -229,7 +229,7 @@ class SkyData:
             seed_cmb=seed_cmb,
             apply_pixel_window=apply_pixel_window,
             polarized=pol,
-            single_precision=self.single_precision
+            single_precision=self.single_precision,
         )
         self.alms_dict = alms_dict
 
@@ -254,9 +254,9 @@ class SkyData:
         for key in self.alms_dict:
             for i, window in enumerate(windows):
                 alms = self.alms_dict[key][i]
-                self.alms_dict[key][i] = hp.sphtfunc.almxfl(
-                    alms, window
-                ).astype(alms.dtype, copy=False)
+                self.alms_dict[key][i] = hp.sphtfunc.almxfl(alms, window).astype(
+                    alms.dtype, copy=False
+                )
 
     def apply_pixwin(self):
         """Apply the HEALPix pixel window to the stored alms, in place.
@@ -404,15 +404,8 @@ def compute_convolved_planck_map(
         spin_syst[spin] = spin_syst_dict.pop(spin)[:, detector_data.mask_hits]
     del spin_syst_dict
 
+    empty_sky = Spin_maps()
 
-
-    empty_sky = transform_array_maps_into_spin_maps(
-        np.zeros(
-            1,
-            dtype=np.float32 if sky_data.single_precision else np.float64,
-        ),
-        n_stokes_output=3,
-    )
     t_start_mm = time.time()
     output = run_smarties_mapmaking(
         h_n_spin_dict=detector_data.h_maps_dict,
@@ -429,7 +422,7 @@ def compute_convolved_planck_map(
         condition_number_mask=condition_number_threshold is not None,
         condition_number_threshold=condition_number_threshold,
     )
-    logger.info(f"Mapmaking completed in {time.time()-t_start_mm:2f} s.")
+    logger.info(f"Mapmaking completed in {time.time() - t_start_mm:2f} s.")
 
     if return_inverse_mapmaking_matrix:
         inverse_mapmaking_matrix = output[1]

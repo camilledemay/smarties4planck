@@ -2253,9 +2253,40 @@ wheels = [
 ]
 
 [[package]]
-name = "smarties"
-version = "0.1.dev170+ga0a08ec65"
-source = { git = "https://github.com/simonsobs/smarties?rev=main#a0a08ec65eef43911d8e171f4e6e18205da72957" }
+name = "smarties4planck"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "pixell" },
+    { name = "smartiespy" },
+    { name = "toml" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "notebook" },
+    { name = "ruff" },
+    { name = "ty" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pixell", specifier = ">=0.31.10" },
+    { name = "smartiespy", specifier = "==1.0.0" },
+    { name = "toml", specifier = ">=0.10.2" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "notebook", specifier = ">=7.6.1" },
+    { name = "ruff", specifier = ">=0.15.21" },
+    { name = "ty", specifier = ">=0.0.63" },
+]
+
+[[package]]
+name = "smartiespy"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ducc0" },
     { name = "h5py" },
@@ -2268,28 +2299,9 @@ dependencies = [
     { name = "scipy" },
     { name = "tqdm" },
 ]
-
-[[package]]
-name = "smarties4planck"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "notebook" },
-    { name = "pixell" },
-    { name = "ruff" },
-    { name = "smarties" },
-    { name = "toml" },
-    { name = "ty" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "notebook", specifier = ">=7.6.1" },
-    { name = "pixell", specifier = ">=0.31.10" },
-    { name = "ruff", specifier = ">=0.15.21" },
-    { name = "smarties", git = "https://github.com/simonsobs/smarties?rev=main" },
-    { name = "toml", specifier = ">=0.10.2" },
-    { name = "ty", specifier = ">=0.0.63" },
+sdist = { url = "https://files.pythonhosted.org/packages/07/c3/f36d67289c183349cd8b6253fb900473535648610f00abe937615097f8b3/smartiespy-1.0.0.tar.gz", hash = "sha256:42d1ef322681987516174ecf8523c52bfc8bd0c195935425ca951f5bbd401425", size = 54110219, upload-time = "2026-12-01T14:34:38.812Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/5e/6d7d0fe958f873c18295e31058316e22194cc7eb28e25775a5e24423b177/smartiespy-1.0.0-py3-none-any.whl", hash = "sha256:a084c110eaca9499ecbb563e44a5fac79d0a7c5c8c1dc2c57e3de630e7f604fa", size = 91049, upload-time = "2026-12-01T14:34:35.437Z" },
 ]
 
 [[package]]
